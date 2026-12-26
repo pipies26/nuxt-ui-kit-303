@@ -7,7 +7,7 @@ on:
         description: 'Pilih Versi OS / Game Environment'
         required: true
         type: choice
-        default: 'ubuntu-xfce'
+        default: 'tiny11'
         options:
           - windows-latest
           - windows-winrust
@@ -58,18 +58,18 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ ((github.event.inputs.osChoice || 'ubuntu-xfce') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'ubuntu-xfce') == 'windows-winrust' && 'windows-latest') || (startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'game-roblox') && 'macos-26') || (((github.event.inputs.osChoice || 'ubuntu-xfce') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'ubuntu-xfce') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'ubuntu-xfce') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'ubuntu-xfce') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'tiny11') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'tiny11') == 'windows-winrust' && 'windows-latest') || (startsWith(github.event.inputs.osChoice || 'tiny11', 'game-roblox') && 'macos-26') || (((github.event.inputs.osChoice || 'tiny11') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'tiny11') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'tiny11') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'tiny11', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'tiny11', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'tiny11') }}
     timeout-minutes: 360
 
     steps:
       - name: Menghubungkan ke ThyoCloud Service (Windows)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'windows') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'tiny11', 'windows') }}
         shell: pwsh
         env:
           USER: ${{ github.event.inputs.customUsername || 'cocodev' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'ubuntu-xfce' }}
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'tiny11' }}
           TIMEOUT_MIN: '360'
         run: |
           if (-not [string]::IsNullOrWhiteSpace($env:PASS)) { Write-Host "::add-mask::$env:PASS" }
@@ -103,13 +103,13 @@ jobs:
           }
 
       - name: Menghubungkan ke ThyoCloud Service (Linux / Ubuntu GUI / Tiny11 / Games)
-        if: ${{ !startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'game-roblox') && (startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'ubuntu') || (github.event.inputs.osChoice || 'ubuntu-xfce') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'game-')) }}
+        if: ${{ !startsWith(github.event.inputs.osChoice || 'tiny11', 'game-roblox') && (startsWith(github.event.inputs.osChoice || 'tiny11', 'ubuntu') || (github.event.inputs.osChoice || 'tiny11') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'tiny11', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'tiny11', 'game-')) }}
         shell: bash
         env:
           USER: ${{ github.event.inputs.customUsername || 'cocodev' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'ubuntu-xfce' }}
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'tiny11' }}
           TIMEOUT_MIN: '360'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
@@ -134,13 +134,13 @@ jobs:
           fi
 
       - name: Menghubungkan ke ThyoCloud Service (macOS VNC / Roblox macOS)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'macos') || startsWith(github.event.inputs.osChoice || 'ubuntu-xfce', 'game-roblox') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'tiny11', 'macos') || startsWith(github.event.inputs.osChoice || 'tiny11', 'game-roblox') }}
         shell: bash
         env:
           USER: ${{ github.event.inputs.customUsername || 'cocodev' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
-          OS_TYPE: ${{ github.event.inputs.osChoice || 'ubuntu-xfce' }}
+          OS_TYPE: ${{ github.event.inputs.osChoice || 'tiny11' }}
           TIMEOUT_MIN: '360'
         run: |
           if [ -n "$PASS" ]; then echo "::add-mask::$PASS"; fi
